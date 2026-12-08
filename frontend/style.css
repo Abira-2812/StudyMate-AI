@@ -1,0 +1,874 @@
+
+/* ==============================
+   STUDYMATE AI - MAIN STYLES
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0b1020;
+    --sidebar: #10172a;
+    --panel: #151e33;
+    --border: #26324a;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #6366f1;
+    --purple: #8b5cf6;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+/* MAIN LAYOUT */
+
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo h2 {
+    font-size: 19px;
+}
+
+.logo h2 span {
+    color: #818cf8;
+}
+
+.new-chat-btn {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: white;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.new-chat-btn:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.sidebar-section {
+    margin-top: 38px;
+}
+
+.section-title {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.feature-item {
+    padding: 13px 12px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    color: #cbd5e1;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.feature-item:hover {
+    background: var(--panel);
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    background: #334155;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.user-profile h4 {
+    font-size: 13px;
+}
+
+.user-profile p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* TOP BAR */
+
+.topbar {
+    height: 85px;
+    padding: 18px 35px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.topbar p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.topbar-label {
+    font-size: 11px;
+    color: #a5b4fc;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+/* CHAT AREA */
+
+.chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 35px;
+}
+
+.chat-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-area::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+/* WELCOME SCREEN */
+
+.welcome-screen {
+    max-width: 800px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.welcome-icon {
+    width: 75px;
+    height: 75px;
+    background: linear-gradient(135deg, #312e81, #6d28d9);
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    margin: 0 auto 25px;
+}
+
+.welcome-screen h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 14px;
+}
+
+.welcome-screen h1 span {
+    background: linear-gradient(90deg, #818cf8, #c084fc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.welcome-screen > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* SUGGESTION CARDS */
+
+.suggestion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.suggestion-card {
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 13px;
+    color: var(--text);
+    transition: 0.2s;
+}
+
+.suggestion-card:hover {
+    border-color: #818cf8;
+    background: #1c2942;
+    transform: translateY(-3px);
+}
+
+.suggestion-card span {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.suggestion-card strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.suggestion-card small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* INPUT SECTION */
+
+.input-section {
+    padding: 15px 35px 20px;
+    max-width: 950px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.input-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 14px 15px;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    transition: 0.2s;
+}
+
+.input-box:focus-within {
+    border-color: #818cf8;
+}
+
+.input-box textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    outline: none;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+    font-family: inherit;
+    max-height: 140px;
+    padding: 8px 3px;
+}
+
+.input-box textarea::placeholder {
+    color: #64748b;
+}
+
+.input-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.input-actions button {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+    background: #26334e;
+    color: white;
+    font-size: 17px;
+    transition: 0.2s;
+}
+
+#voiceBtn:hover {
+    background: #334155;
+}
+
+#sendBtn {
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+}
+
+#sendBtn:hover {
+    opacity: 0.8;
+}
+
+.disclaimer {
+    text-align: center;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+        padding: 20px 10px;
+        align-items: center;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .logo h2,
+    .sidebar-section,
+    .sidebar-bottom,
+    .new-chat-btn {
+        display: none;
+    }
+
+    .topbar {
+        padding: 15px 18px;
+    }
+
+    .chat-area {
+        padding: 20px 15px;
+    }
+
+    .suggestion-grid {
+        grid-template-columns: 1fr;
+        margin-top: 25px;
+    }
+
+    .input-section {
+        padding: 12px 15px 15px;
+    }
+
+    .topbar-label {
+        display: none;
+    }
+}
+
+
+/* ==============================
+   CHAT MESSAGE STYLING
+================================ */
+
+.message {
+    display: flex;
+    width: 100%;
+    margin: 18px 0;
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+.message.assistant {
+    justify-content: flex-start;
+}
+
+.message-content {
+    max-width: 90%;
+    padding: 15px 18px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.message.user .message-content {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.message.assistant .message-content {
+    background: #151e33;
+    border: 1px solid #26324a;
+    color: #e2e8f0;
+    border-bottom-left-radius: 4px;
+}
+
+/* HEADINGS */
+
+.message-content h1,
+.message-content h2,
+.message-content h3 {
+    color: #a5b4fc;
+    margin: 18px 0 10px;
+    line-height: 1.4;
+}
+
+.message-content h1 {
+    font-size: 22px;
+}
+
+.message-content h2 {
+    font-size: 19px;
+}
+
+.message-content h3 {
+    font-size: 16px;
+}
+
+/* PARAGRAPHS AND LISTS */
+
+.message-content p {
+    margin: 10px 0;
+}
+
+.message-content ul,
+.message-content ol {
+    padding-left: 24px;
+    margin: 10px 0;
+}
+
+.message-content li {
+    margin: 6px 0;
+}
+
+.message-content strong {
+    color: #c4b5fd;
+}
+
+.message-content a {
+    color: #93c5fd;
+    overflow-wrap: anywhere;
+}
+
+/* CODE BLOCKS */
+
+.message-content pre {
+    background: #080d19;
+    padding: 14px;
+    border-radius: 9px;
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.message-content code {
+    font-family: Consolas, monospace;
+    color: #c4b5fd;
+}
+
+.message-content p code {
+    background: #26324a;
+    padding: 3px 6px;
+    border-radius: 5px;
+}
+
+/* TABLES */
+
+.message-content table {
+    display: block;
+    width: 100%;
+    border-collapse: collapse;
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+.message-content th,
+.message-content td {
+    border: 1px solid #334155;
+    padding: 9px 12px;
+    text-align: left;
+}
+
+.message-content th {
+    background: #26324a;
+    color: #c4b5fd;
+}
+
+.message-content hr {
+    border: 0;
+    border-top: 1px solid #334155;
+    margin: 15px 0;
+}
+
+/* VOICE OUTPUT BUTTON */
+
+.speaker-btn {
+    margin: 8px 0 0 12px;
+    padding: 8px 13px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    background: #26324a;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.speaker-btn:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+}
+.generated-image {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    max-height: 450px;
+    object-fit: contain;
+    margin-top: 15px;
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+/* =====================================
+   STUDYMATE AI — PREMIUM UI REDESIGN
+===================================== */
+
+:root {
+    --bg: #171717;
+    --panel: #202020;
+    --border: #343434;
+    --blue: #8b7cf6;
+    --purple: #a78bfa;
+    --muted: #a1a1aa;
+}
+
+body {
+    background: var(--bg);
+    color: #ececec;
+    font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.app-container {
+    background: var(--bg);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: #1b1b1b;
+    border-right: 1px solid #303030;
+    width: 255px;
+}
+
+.logo h2 {
+    color: #f5f5f5;
+    letter-spacing: -0.5px;
+}
+
+.new-chat-btn {
+    background: #292929;
+    border: 1px solid #404040;
+    color: #f5f5f5;
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+.new-chat-btn:hover {
+    background: #353535;
+    border-color: #666;
+}
+
+/* TOP BAR */
+
+.topbar {
+    background: #171717;
+    border-bottom: 1px solid #303030;
+}
+
+.topbar h2,
+.topbar-label {
+    color: #e5e5e5;
+}
+
+/* CHAT AREA */
+
+.chat-area {
+    background: #171717;
+    scrollbar-width: thin;
+    scrollbar-color: #454545 transparent;
+}
+
+/* WELCOME SCREEN */
+
+.welcome-screen h1 {
+    color: #f5f5f5;
+    letter-spacing: -1.5px;
+}
+
+.welcome-screen h1 span {
+    color: #b5a5ff;
+}
+
+.welcome-screen p {
+    color: #a1a1aa;
+    line-height: 1.8;
+}
+
+/* SUGGESTION CARDS */
+
+.suggestion-card {
+    background: #202020;
+    border: 1px solid #383838;
+    border-radius: 14px;
+    transition: 0.2s ease;
+}
+
+.suggestion-card:hover {
+    background: #292929;
+    border-color: #7770b5;
+    transform: translateY(-3px);
+}
+
+.suggestion-card h3 {
+    color: #eeeeee;
+}
+
+.suggestion-card small {
+    color: #a1a1aa;
+}
+
+/* MESSAGE BUBBLES */
+
+.message {
+    margin: 24px 0;
+}
+
+.message-content {
+    font-size: 15px;
+    line-height: 1.85;
+    border-radius: 17px;
+}
+
+.message.user .message-content {
+    background: #343434;
+    border: 1px solid #454545;
+    color: #f5f5f5;
+    border-bottom-right-radius: 5px;
+}
+
+.message.assistant .message-content {
+    background: transparent;
+    border: none;
+    color: #e5e5e5;
+    padding-left: 0;
+}
+
+/* INPUT COMPOSER */
+
+.input-section {
+    background: #171717;
+}
+
+.input-box {
+    background: #252525;
+    border: 1px solid #414141;
+    border-radius: 18px;
+    padding: 15px;
+    transition: 0.2s ease;
+}
+
+.input-box:focus-within {
+    border-color: #8175c9;
+    box-shadow: 0 0 0 2px rgba(139, 124, 246, 0.10);
+}
+
+.input-box textarea {
+    color: #f5f5f5;
+    font-size: 15px;
+}
+
+.input-box textarea::placeholder {
+    color: #929292;
+}
+
+.input-actions button {
+    border-radius: 12px;
+    background: #383838;
+}
+
+#voiceBtn:hover {
+    background: #4a4a4a;
+}
+
+#sendBtn {
+    background: #8b7cf6;
+    color: #fff;
+}
+
+#sendBtn:hover {
+    background: #7666e8;
+    opacity: 1;
+}
+
+.disclaimer {
+    color: #858585;
+}
+
+/* VOICE OUTPUT */
+
+.speaker-btn {
+    background: #292929;
+    border-color: #454545;
+    border-radius: 10px;
+}
+
+/* GENERATED IMAGE */
+
+.generated-image {
+    border-color: #454545;
+    border-radius: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    .sidebar {
+        background: #1b1b1b;
+    }
+
+    .message-content {
+        max-width: 95%;
+    }
+}
+
+/* =====================================
+   PROFESSIONAL SIDEBAR TOOL BUTTONS
+===================================== */
+
+.feature-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    margin: 5px 0;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #c7c7c7;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.feature-item svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.feature-item:hover {
+    background: #2b2b2b;
+    color: #ffffff;
+}
+
+.feature-item.active {
+    background: #303030;
+    color: #ffffff;
+    border-color: #414141;
+}
+
+/* WELCOME SCREEN ICONS */
+
+.welcome-icon svg,
+.suggestion-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.welcome-icon {
+    color: #b5a5ff;
+}
+
+.suggestion-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 13px;
+    border-radius: 11px;
+    background: #303030;
+    color: #c4b5fd;
+}
+
+.suggestion-card {
+    text-align: left;
+    cursor: pointer;
+}
