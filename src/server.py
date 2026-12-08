@@ -39,12 +39,6 @@ class ChatRequest(BaseModel):
     message: str
 
 
-@app.get("/")
-def home():
-    return {"message": "StudyMate AI Backend is running!"}
-
-
-
 @app.post("/chat")
 def chat(request: ChatRequest):
     try:
@@ -101,3 +95,11 @@ def voice(file: UploadFile = File(...)):
     finally:
         if temp_path and os.path.exists(temp_path):
             os.remove(temp_path)
+ # Serve StudyMate AI frontend
+FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
+
+app.mount(
+    "/",
+    StaticFiles(directory=FRONTEND_DIR, html=True),
+    name="frontend"
+)
