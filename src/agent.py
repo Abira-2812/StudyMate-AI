@@ -4,6 +4,8 @@ from dotenv import load_dotenv
 from openai import AsyncOpenAI
 from src.tools.web_search import web_search
 from src.tools.image_generator import generate_image
+from src.guardrails import input_check, output_check
+from src.tools.osm_search import osm_search
 
 from agents import (
     Agent,
@@ -43,6 +45,18 @@ study_agent = Agent(
     Answer educational questions.
     Give step-by-step guidance.
     Be friendly, clear, and supportive.
+    
+    Detect the language used in the user's latest message
+    and reply in that same language.
+
+    Language rules:
+    - If the user writes in English, reply in English.
+    - If the user writes in Roman Urdu, reply in Roman Urdu.
+    - If the user writes in Urdu script, reply in Urdu script.
+    - If the user switches language, switch your response
+      language accordingly.
+    - Do not force one language on every conversation.
+    - Preserve technical terms and code in their original form.
 
     Use the calculator tool whenever mathematical
     calculations are required.
@@ -50,8 +64,15 @@ study_agent = Agent(
     current information, latest news, or web research.
     Use the generate_image tool whenever the user asks
     to create, draw, or generate an image.
+
+        Use the osm_search tool whenever the user asks about
+    locations, addresses, landmarks, cities, or places.
+    Use the returned OpenStreetMap results to answer
+    location-related questions accurately.
     """,
 
     model=model,
-    tools=[calculator, web_search, generate_image]
+   tools=[calculator, web_search, generate_image, osm_search],
+   input_guardrails=[input_check],
+   output_guardrails=[output_check]
 )

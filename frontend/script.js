@@ -1,5 +1,4 @@
-
-const API_URL = window.location.origin;
+const API_URL = "http://127.0.0.1:8000";
 
 const chatArea = document.getElementById("chatArea");
 const welcomeScreen = document.getElementById("welcomeScreen");
@@ -114,8 +113,144 @@ function addSpeakerButton(messageElement) {
 
     messageElement.appendChild(speakerBtn);
 }
+// ================================
+// OPENSTREETMAP MAP FUNCTION
+// ================================
 
+let osmLeafletMap = null;
 
+async function showOSMMap(location, category) {
+
+    const mapPanel = document.getElementById("osmMapPanel");
+    const mapTitle = document.getElementById("osmMapTitle");
+    const resultsContainer = document.getElementById("osmResults");
+
+    mapPanel.hidden = false;
+    mapTitle.textContent = `Nearby ${category}s around ${location}`;
+    resultsContainer.textContent = "Loading nearby places...";
+
+    try {
+        const response = await fetch(
+            `${API_URL}/osm/nearby?location=${encodeURIComponent(location)}&category=${encodeURIComponent(category)}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "OSM search failed.");
+        }
+
+        if (!window.L) {
+            throw new Error("Leaflet map library is not loaded.");
+        }
+
+        resultsContainer.innerHTML = "";
+
+        if (osmLeafletMap) {
+            osmLeafletMap.remove();
+            osmLeafletMap = null;
+        }
+
+        osmLeafletMap = L.map("osmMap").setView(
+            [data.center.latitude, data.center.longitude],
+            14
+        );
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "&copy; OpenStreetMap contributors",
+            maxZoom: 19
+        }).addTo(osmLeafletMap);
+
+        data.results.forEach((place, index) => {
+
+            const marker = L.marker([
+                place.latitude,
+                place.longitude
+            ]).addTo(osmLeafletMap);
+
+            marker.bindPopup(`<strong>${place.name}</strong>`);
+
+            const item = document.createElement("div");
+            item.className = "osm-result-item";
+
+            const name = document.createElement("strong");
+            name.textContent = `${index + 1}. ${place.name}`;
+
+            const link = document.createElement("a");
+            link.href = place.map_url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Open in OpenStreetMap";
+
+            item.appendChild(name);
+            item.appendChild(document.createElement("br"));
+            item.appendChild(link);
+
+            resultsContainer.appendChild(item);
+        });
+                setTimeout(() => {
+            osmLeafletMap.invalidateSize();
+        }, 200);
+
+    
+        chatArea.scrollTop = chatArea.scrollHeight;
+
+    } catch (error) {
+        resultsContainer.textContent = "Map error: " + error.message;
+    }
+}
+// ================================
+// DETECT OSM REQUEST
+// ================================
+
+function detectOSMRequest(message) {
+
+    const text = message.toLowerCase();
+
+    const categories = {
+        hospital: /\bhospitals?\b/,
+        school: /\bschools?\b/,
+        restaurant: /\brestaurants?\b/,
+        park: /\bparks?\b/
+    };
+
+    let category = null;
+
+    for (const [name, pattern] of Object.entries(categories)) {
+        if (pattern.test(text)) {
+            category = name;
+            break;
+        }
+    }
+
+    if (!category) return null;
+
+    const locationPatterns = [
+        /(?:near|around|in|at)\s+(.+?)(?:\s+please)?$/i,
+        /(.+?)\s+(?:mein|main)\s+(?:nearby\s+)?(?:hospitals?|schools?|restaurants?|parks?)\b/i
+    ];
+
+    let location = null;
+
+    for (const pattern of locationPatterns) {
+        const match = message.match(pattern);
+
+        if (match && match[1]) {
+            location = match[1].trim();
+            break;
+        }
+    }
+
+    if (!location) return null;
+
+    location = location
+        .replace(/^(show|find|search|nearby)\s+/i, "")
+        .trim();
+
+    if (!location) return null;
+
+    return { location, category };
+}
 // Send message to backend
 async function sendMessage(text) {
     if (!text.trim() || isLoading) return;
@@ -140,8 +275,21 @@ async function sendMessage(text) {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                message: text
+            
+              body: JSON.stringify({
+               message: text,
+               instructions: JSON.parse(
+              localStorage.getItem("studyMateSettings") || "{}"
+              ).instructions || "",
+             language: JSON.parse(
+              localStorage.getItem("studyMateSettings") || "{}"
+             ).language || "English",
+               style: JSON.parse(
+               localStorage.getItem("studyMateSettings") || "{}"
+                 ).style || "Simple",
+              length: JSON.parse(
+            localStorage.getItem("studyMateSettings") || "{}"
+            ).length || "Medium"
             })
         });
 
@@ -158,6 +306,15 @@ renderAssistantMessage(
     data.reply || "No response received."
 );
 
+// Check if user requested nearby places
+const osmRequest = detectOSMRequest(text);
+
+if (osmRequest) {
+    await showOSMMap(
+        osmRequest.location,
+        osmRequest.category
+    );
+}
 // Display generated image inside chat
 if (data.image_url) {
     const image = document.createElement("img");
@@ -392,5 +549,103 @@ toolButtons.voiceAssistant.addEventListener("click", () => {
 
     voiceBtn.click();
 });
+
+// =====================================
+// STUDYMATE SETTINGS
+// =====================================
+
+const settingsBtn = document.getElementById("settingsBtn");
+const settingsOverlay = document.getElementById("settingsOverlay");
+const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+const saveSettingsBtn = document.getElementById("saveSettingsBtn");
+
+const customInstructions = document.getElementById("customInstructions");
+const preferredLanguage = document.getElementById("preferredLanguage");
+const responseStyle = document.getElementById("responseStyle");
+const answerLength = document.getElementById("answerLength");
+const appearance = document.getElementById("appearance");
+
+// Open Settings
+settingsBtn.addEventListener("click", () => {
+    settingsOverlay.classList.add("show");
+});
+
+// Close Settings
+closeSettingsBtn.addEventListener("click", () => {
+    settingsOverlay.classList.remove("show");
+});
+
+// Close when clicking outside panel
+settingsOverlay.addEventListener("click", (event) => {
+    if (event.target === settingsOverlay) {
+        settingsOverlay.classList.remove("show");
+    }
+});
+
+// Theme function
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute(
+        "data-theme",
+        theme.toLowerCase()
+    );
+
+    if (theme === "Light") {
+        document.documentElement.style.setProperty("--bg", "#f5f7fb");
+        document.documentElement.style.setProperty("--sidebar", "#ffffff");
+        document.documentElement.style.setProperty("--panel", "#ffffff");
+        document.documentElement.style.setProperty("--border", "#e2e8f0");
+        document.documentElement.style.setProperty("--text", "#1e293b");
+        document.documentElement.style.setProperty("--muted", "#64748b");
+        document.body.style.color = "#1e293b";
+    } else {
+        document.documentElement.style.setProperty("--bg", "#171717");
+        document.documentElement.style.setProperty("--sidebar", "#1b1b1b");
+        document.documentElement.style.setProperty("--panel", "#202020");
+        document.documentElement.style.setProperty("--border", "#343434");
+        document.documentElement.style.setProperty("--text", "#ececec");
+        document.documentElement.style.setProperty("--muted", "#a1a1aa");
+        document.body.style.color = "#ececec";
+    }
+}
+
+
+// Load saved settings
+function loadSettings() {
+    const saved = JSON.parse(localStorage.getItem("studyMateSettings") || "{}");
+
+    customInstructions.value = saved.instructions || "";
+    preferredLanguage.value = saved.language || "English";
+    responseStyle.value = saved.style || "Simple";
+    answerLength.value = saved.length || "Medium";
+    appearance.value = saved.theme || "Dark";
+
+    applyTheme(appearance.value);
+}
+
+// Save settings
+saveSettingsBtn.addEventListener("click", () => {
+
+    const settings = {
+        instructions: customInstructions.value,
+        language: preferredLanguage.value,
+        style: responseStyle.value,
+        length: answerLength.value,
+        theme: appearance.value
+    };
+
+    localStorage.setItem("studyMateSettings", JSON.stringify(settings));
+
+    applyTheme(appearance.value);
+
+    alert("Your preferences have been saved!");
+
+    settingsOverlay.classList.remove("show");
+});
+
+// Load settings when page starts
+loadSettings();
+
+console.log("StudyMate Settings loaded successfully!");
 
 

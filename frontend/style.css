@@ -872,3 +872,733 @@ body {
     text-align: left;
     cursor: pointer;
 }
+
+/* =====================================
+   SETTINGS PANEL
+===================================== */
+
+.settings-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.settings-overlay.show {
+    display: flex;
+}
+
+.settings-panel {
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--panel);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.settings-header h2 {
+    font-size: 22px;
+}
+
+.settings-header button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.settings-content h3 {
+    font-size: 14px;
+    margin: 20px 0 9px;
+}
+
+.settings-content textarea,
+.settings-content select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #242424;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.settings-content textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.settings-content select:focus,
+.settings-content textarea:focus {
+    border-color: #8b7cf6;
+}
+
+#saveSettingsBtn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #7865e8;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#saveSettingsBtn:hover {
+    background: #6552d5;
+}
+
+
+/* =====================================
+   STUDYMATE AI - LIGHT MODE
+===================================== */
+
+html[data-theme="light"] body {
+    background: #f5f7fb;
+    color: #1e293b;
+}
+
+html[data-theme="light"] .app-container,
+html[data-theme="light"] .chat-area,
+html[data-theme="light"] .input-section {
+    background: #f5f7fb;
+}
+
+html[data-theme="light"] .sidebar {
+    background: #ffffff;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .logo h2,
+html[data-theme="light"] .topbar h2,
+html[data-theme="light"] .topbar-label,
+html[data-theme="light"] .welcome-screen h1,
+html[data-theme="light"] .suggestion-card h3,
+html[data-theme="light"] .settings-panel,
+html[data-theme="light"] .settings-header h2,
+html[data-theme="light"] .settings-content h3 {
+    color: #1e293b;
+}
+
+html[data-theme="light"] .topbar {
+    background: #ffffff;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .welcome-screen p,
+html[data-theme="light"] .suggestion-card small,
+html[data-theme="light"] .disclaimer {
+    color: #64748b;
+}
+
+html[data-theme="light"] .suggestion-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .suggestion-card:hover {
+    background: #f1f5f9;
+}
+
+html[data-theme="light"] .message.user .message-content {
+    background: #e8eaff;
+    border-color: #d5d9ff;
+    color: #1e293b;
+}
+
+html[data-theme="light"] .message.assistant .message-content {
+    color: #1e293b;
+}
+
+html[data-theme="light"] .input-box {
+    background: #ffffff;
+    border-color: #dbe2ea;
+}
+
+html[data-theme="light"] .input-box textarea {
+    background: transparent;
+    color: #1e293b;
+}
+
+html[data-theme="light"] .input-box textarea::placeholder {
+    color: #94a3b8;
+}
+
+html[data-theme="light"] .input-actions button {
+    background: #e9edf5;
+    color: #334155;
+}
+
+html[data-theme="light"] .feature-item {
+    color: #475569;
+}
+
+html[data-theme="light"] .feature-item:hover {
+    background: #f1f5f9;
+    color: #4f46e5;
+}
+
+html[data-theme="light"] .feature-item.active {
+    background: #eef2ff;
+    color: #4f46e5;
+    border-color: #c7d2fe;
+}
+
+html[data-theme="light"] .suggestion-icon {
+    background: #eef2ff;
+    color: #6366f1;
+}
+
+html[data-theme="light"] .settings-panel {
+    background: #ffffff;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .settings-header button {
+    color: #475569;
+}
+
+html[data-theme="light"] .settings-content textarea,
+html[data-theme="light"] .settings-content select {
+    background: #f8fafc;
+    color: #1e293b;
+    border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .settings-content textarea::placeholder {
+    color: #94a3b8;
+}
+
+html[data-theme="light"] .speaker-btn {
+    background: #eef2ff;
+    color: #4f46e5;
+    border-color: #c7d2fe;
+}
+
+html[data-theme="light"] .generated-image {
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .new-chat-btn {
+    background: #f1f5f9;
+    color: #334155;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .new-chat-btn:hover {
+    background: #e2e8f0;
+}
+
+html[data-theme="light"] .settings-overlay {
+    background: rgba(15, 23, 42, 0.35);
+}
+
+/* =====================================
+   LIGHT MODE - MARKDOWN READABILITY
+===================================== */
+
+html[data-theme="light"] .message-content h1,
+html[data-theme="light"] .message-content h2,
+html[data-theme="light"] .message-content h3 {
+    color: #4338ca;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-top: 22px;
+    margin-bottom: 12px;
+}
+
+html[data-theme="light"] .message-content h1 {
+    font-size: 25px;
+}
+
+html[data-theme="light"] .message-content h2 {
+    font-size: 21px;
+}
+
+html[data-theme="light"] .message-content h3 {
+    font-size: 18px;
+}
+
+html[data-theme="light"] .message-content strong {
+    color: #4338ca;
+    font-weight: 700;
+}
+
+html[data-theme="light"] .message-content p,
+html[data-theme="light"] .message-content li {
+    color: #334155;
+    line-height: 1.85;
+}
+
+html[data-theme="light"] .message-content a {
+    color: #4f46e5;
+}
+
+html[data-theme="light"] .message-content pre {
+    background: #eef2ff;
+    border: 1px solid #dbe2ff;
+}
+
+html[data-theme="light"] .message-content code {
+    color: #4338ca;
+}
+
+html[data-theme="light"] .message-content p code {
+    background: #eef2ff;
+}
+
+html[data-theme="light"] .message-content th {
+    background: #eef2ff;
+    color: #3730a3;
+}
+
+html[data-theme="light"] .message-content th,
+html[data-theme="light"] .message-content td {
+    border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .message-content hr {
+    border-color: #cbd5e1;
+}
+
+/* =====================================
+   SIDEBAR INDEPENDENT SCROLLING
+===================================== */
+
+.sidebar {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #777 transparent;
+    padding-right: 5px;
+}
+
+.sidebar-bottom {
+    flex-shrink: 0;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+/* Chrome, Edge and Safari scrollbar */
+.sidebar-nav::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: #666;
+    border-radius: 10px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+/* Light mode scrollbar */
+html[data-theme="light"] .sidebar-nav {
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+html[data-theme="light"] .sidebar-nav::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+}
+
+/* =========================================
+   CLAUDE STYLE STUDYMATE SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 265px;
+    min-width: 265px;
+    height: 100vh;
+    min-height: 0;
+    padding: 22px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* LOGO */
+
+.sidebar .logo {
+    flex-shrink: 0;
+    margin-bottom: 24px;
+}
+
+.sidebar .logo h2 {
+    font-size: 19px;
+}
+
+/* NEW CHAT */
+
+.new-chat-btn {
+    flex-shrink: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.new-chat-btn span {
+    font-size: 20px;
+}
+
+/* SCROLLABLE SIDEBAR AREA */
+
+.sidebar-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: #666 transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: #666;
+    border-radius: 10px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* NAVIGATION BUTTONS */
+
+.sidebar-section {
+    margin-top: 8px;
+    margin-bottom: 22px;
+}
+
+.sidebar-nav .feature-item {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    margin: 3px 0;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.sidebar-nav .feature-item svg,
+.sidebar-bottom .feature-item svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.sidebar-nav .feature-item:hover,
+.sidebar-bottom .feature-item:hover {
+    background: var(--panel);
+}
+
+.sidebar-nav .feature-item.active {
+    background: rgba(124, 108, 237, 0.12);
+    border-color: rgba(124, 108, 237, 0.25);
+    color: var(--blue);
+}
+
+/* PINNED AND HISTORY HEADINGS */
+
+.history-section {
+    margin-top: 24px;
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.section-heading:hover {
+    background: var(--panel);
+}
+
+.section-arrow {
+    font-size: 17px;
+    transition: transform 0.2s ease;
+}
+
+.history-list {
+    padding: 4px 0;
+}
+
+.empty-history {
+    padding: 8px 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* HISTORY ITEM STYLE */
+
+.history-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 10px;
+    margin: 2px 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.history-item:hover {
+    background: var(--panel);
+}
+
+.history-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* BOTTOM AREA */
+
+.sidebar-bottom {
+    flex-shrink: 0;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-bottom .feature-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.user-profile {
+    padding: 10px 5px 2px;
+}
+
+/* LIGHT THEME */
+
+html[data-theme="light"] .sidebar {
+    background: #ffffff;
+    border-color: #e2e8f0;
+}
+
+html[data-theme="light"] .sidebar-nav {
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+html[data-theme="light"] .sidebar-nav::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+}
+
+html[data-theme="light"] .sidebar-nav .feature-item,
+html[data-theme="light"] .sidebar-bottom .feature-item,
+html[data-theme="light"] .section-heading,
+html[data-theme="light"] .history-item {
+    color: #334155;
+}
+
+html[data-theme="light"] .sidebar-nav .feature-item:hover,
+html[data-theme="light"] .section-heading:hover,
+html[data-theme="light"] .history-item:hover {
+    background: #f1f5f9;
+}
+
+html[data-theme="light"] .sidebar-nav .feature-item.active {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+    .sidebar {
+        width: 265px;
+        min-width: 265px;
+        height: 100vh;
+        padding: 18px 12px;
+        align-items: stretch;
+    }
+
+    .sidebar-section,
+    .sidebar-bottom,
+    .new-chat-btn {
+        display: block;
+    }
+
+    .sidebar-nav {
+        display: block;
+    }
+}
+/* ================================
+   OPENSTREETMAP PANEL
+================================ */
+
+.osm-map-panel {
+    width: 100%;
+    max-width: 950px;
+    margin: 20px auto;
+    padding: 16px;
+    background: var(--card-bg, #1e293b);
+    border: 1px solid var(--border-color, #334155);
+    border-radius: 14px;
+}
+
+.osm-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.osm-map-header h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.osm-map-header span {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+#osmMap {
+    width: 100%;
+    height: 380px;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+#osmResults {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.osm-result-item {
+    padding: 12px;
+    border: 1px solid var(--border-color, #334155);
+    border-radius: 9px;
+}
+
+.osm-result-item a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.osm-result-item a:hover {
+    text-decoration: underline;
+}
+
+.osm-attribution {
+    margin: 12px 0 0;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.osm-map-panel[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    #osmMap {
+        height: 280px;
+    }
+
+    .osm-map-panel {
+        padding: 10px;
+    }
+}
+/* OSM MAP WIDTH FIX */
+.osm-map-panel {
+    width: 100%;
+    max-width: 1100px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#osmMap {
+    width: 100%;
+    min-width: 0;
+}
